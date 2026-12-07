@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GARDEN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Crect x='-12' y='-12' width='24' height='24' rx='6' fill='%237a1735'/%3E%3Cg fill='%23fbf1f0'%3E%3Ccircle cy='-5' r='3.8'/%3E%3Ccircle cy='-5' r='3.8' transform='rotate(72)'/%3E%3Ccircle cy='-5' r='3.8' transform='rotate(144)'/%3E%3Ccircle cy='-5' r='3.8' transform='rotate(216)'/%3E%3Ccircle cy='-5' r='3.8' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.4' fill='%237a1735'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Silkscreen:wght@700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f5;--card:#fff;--ink:#5a4a45;--soft:#a2958f;--pink:#fbe8ea;--lav:#dfe3fb;--grey:#efecec;--line:#6b5a55;--mono:'Courier Prime','Courier New',monospace;--pix:'Silkscreen','Courier New',monospace;--scr:'Pinyon Script','Snell Roundhand',cursive;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1818;--card:#292222;--ink:#f0e4e1;--soft:#a09390;--pink:#3d2b2f;--lav:#2f3352;--grey:#342c2c;--line:#8d7b76}}
+:root[data-theme="dark"]{--bg:#1d1818;--card:#292222;--ink:#f0e4e1;--soft:#a09390;--pink:#3d2b2f;--lav:#2f3352;--grey:#342c2c;--line:#8d7b76}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:16px}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
+body{padding:0 12px 120px;max-width:560px;margin:0 auto;min-height:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:12px}
+.bar{display:flex;align-items:center;gap:6px;background:var(--grey);border-bottom:1px solid var(--line);padding:8px 14px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.dot:first-child{background:var(--ink)}.dot:nth-child(3){background:var(--pink)}
+.bar .t{flex:1;text-align:center;color:var(--soft);font-size:14px}
+#music{width:40px;height:32px;margin:-4px -6px -4px 0;border:0;background:none;font-size:20px;color:var(--soft);border-radius:12px}
+#music[aria-pressed="true"]{color:var(--ink);background:var(--lav)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-top:8px;background:var(--bg)}
+header .win{margin-top:0}
+nav{display:flex;background:var(--grey)}
+nav button{flex:1;padding:12px 2px;border:0;background:none;font-size:clamp(13px,3.9vw,17px);color:var(--soft);border-radius:14px 14px 0 0}
+nav button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);clip-path:inset(0 0 -1px 0)}
+.me{display:flex;gap:12px;align-items:center;padding:12px;width:100%;border:0;background:none;text-align:left}
+.me .av{width:62px;height:76px;border-radius:14px;border:1px solid var(--line);overflow:hidden;flex:none}
+.me b{display:block;font-size:18px}.me small{color:var(--soft);display:block;margin-top:2px}
+.edit{padding:0 14px 16px;display:none}.edit.open{display:block}
+label{display:block;font-size:13px;color:var(--soft);margin:10px 0 3px}
+input[type=text],input[type=number],input[type=date],textarea{width:100%;background:var(--pink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.row{display:flex;gap:8px}.row>div{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--lav)}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--ink)}
+h2{font-weight:400;font-size:24px;margin:0}
+.head{display:flex;justify-content:space-between;align-items:center;padding:16px 14px 6px}
+.pill{background:var(--lav);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+.list{padding:8px 12px 14px;display:grid;gap:10px}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:20px;padding:10px;background:var(--card)}
+.ic{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--grey);display:grid;place-items:center;flex:none;font-size:18px}
+.item:nth-child(odd) .ic{background:var(--pink)}
+.item .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.item.done .tx{text-decoration:line-through;color:var(--soft)}
+.chk{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);flex:none;font-size:20px;display:grid;place-items:center}
+.done .chk{background:var(--pink)}
+.x{border:0;background:none;color:var(--soft);font-size:13px;padding:8px 4px}
+.add{display:flex;gap:8px;padding:6px 14px 4px}
+.add input{flex:1}
+.btn{border:1px solid var(--line);background:var(--lav);border-radius:14px;padding:10px 16px;font-size:15px}
+.prog{margin:4px 14px 6px;height:10px;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.mut{color:var(--soft);font-size:14px;padding:0 14px}
+.verse{margin:8px 14px;padding:16px;border-radius:20px;background:var(--pink);border:1px solid var(--line);line-height:1.5}
+.verse em{display:block;font-style:normal;color:var(--soft);margin-top:8px;font-size:14px}
+.sec{padding:6px 14px 16px}
+textarea{min-height:130px;resize:vertical;line-height:1.45}
+.entry{border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--card)}
+.entry p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.entry small{color:var(--soft)}
+#brand{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:4;pointer-events:none;font-family:var(--pix);font-size:20px;letter-spacing:2px;color:var(--ink);background:var(--bg);padding:4px 10px;border-radius:10px}
+.empty{padding:14px;color:var(--soft);text-align:center;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="win">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><svg viewBox="0 0 120 80" width="46" height="31" aria-hidden="true" style="margin-left:6px"><defs><g id="fl"><g fill="#fbf1f0" stroke="#7a1735" stroke-width="1.6"><circle cy="-5" r="3.8"/><circle cy="-5" r="3.8" transform="rotate(72)"/><circle cy="-5" r="3.8" transform="rotate(144)"/><circle cy="-5" r="3.8" transform="rotate(216)"/><circle cy="-5" r="3.8" transform="rotate(288)"/></g><circle r="2" fill="#7a1735"/></g></defs><g fill="none" stroke="#7a1735" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M60 52V22M60 52Q44 42 40 28M60 52Q76 42 80 28M60 52Q36 50 26 38M60 52Q84 50 94 38"/><path d="M8 56L28 40Q48 40 60 50V66Q36 58 8 56ZM112 56L92 40Q72 40 60 50V66Q84 58 112 56Z" fill="#fbf1f0"/></g><use href="#fl" transform="translate(60 16) scale(1.4)"/><use href="#fl" transform="translate(40 26) scale(1.1)"/><use href="#fl" transform="translate(80 26) scale(1.1)"/><use href="#fl" transform="translate(26 36) scale(1)"/><use href="#fl" transform="translate(94 36) scale(1)"/></svg><span class="t">garden.exe</span>
+      <button id="music" aria-pressed="false" aria-label="Música relajante">♪</button></div>
+    <nav role="tablist" id="tabs">
+      <button role="tab" data-t="r" aria-selected="true">Rutinas</button>
+      <button role="tab" data-t="d" aria-selected="false">Devocional</button>
+      <button role="tab" data-t="j" aria-selected="false">Diario</button>
+    </nav>
+  </div>
+</header>
+
+<div class="win">
+  <button class="me" id="me" aria-expanded="false"></button>
+  <div class="edit" id="edit"></div>
+</div>
+
+<main class="win" id="main"></main>
+<div id="brand">GARDEN ✿</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const nice=k=>{const[y,m,d]=k.split('-');return +d+' de '+MES[m-1]};
+
+/* ---------- datos ---------- */
+const DEF={p:{name:'',age:'',bday:'',av:{hair:'largo',hc:0,skin:1,bg:0}},
+ habits:[{id:1,t:'Beber agua',i:'✿'},{id:2,t:'Orar',i:'☾'},{id:3,t:'Caminar 10 min',i:'♡'},{id:4,t:'Leer un poco',i:'✦'}],
+ done:{},refl:{},jour:[]};
+let S;
+try{S=JSON.parse(localStorage.getItem('garden')||'null')}catch(e){S=null}
+S=Object.assign({},DEF,S||{});S.p=Object.assign({},DEF.p,S.p);S.p.av=Object.assign({},DEF.p.av,S.p.av);
+const save=()=>{try{localStorage.setItem('garden',JSON.stringify(S))}catch(e){}};
+
+/* ---------- avatar ---------- */
+const HC=['#2b2020','#6b4a35','#c9a36b','#b5483f','#8d8fa8'];
+const SK=['#fde3d0','#f1c6a0','#d49a6a','#8d5a3b'];
+const BG=['#fbe8ea','#dfe3fb','#e3f0e1','#fff1d6'];
+const STY={largo:'Largo',ondulado:'Ondulado',mono:'Moño',corto:'Corto',rizado:'Rizado',gorro:'Gorro'};
+function av(a){
+  const h=HC[a.hc],s=SK[a.skin];
+  const back={
+    largo:`<path d="M22 52Q20 14 50 14Q80 14 78 52L82 96L18 96Z" fill="${h}"/>`,
+    ondulado:`<path d="M22 50Q20 14 50 14Q80 14 78 50Q85 62 78 72Q85 84 76 96L24 96Q15 84 22 72Q15 62 22 50Z" fill="${h}"/>`,
+    mono:`<circle cx="50" cy="11" r="9" fill="${h}"/>`,corto:'',gorro:'',
+    rizado:`<g fill="${h}"><circle cx="27" cy="36" r="12"/><circle cx="73" cy="36" r="12"/><circle cx="38" cy="22" r="13"/><circle cx="62" cy="22" r="13"/><circle cx="50" cy="19" r="13"/><circle cx="24" cy="54" r="9"/><circle cx="76" cy="54" r="9"/></g>`}[a.hair];
+  const front={
+    largo:`<path d="M28 48Q26 18 50 18Q74 18 72 48Q62 30 46 34Q34 38 28 48Z" fill="${h}"/>`,
+    ondulado:`<path d="M28 48Q26 18 50 18Q74 18 72 48Q62 30 46 34Q34 38 28 48Z" fill="${h}"/>`,
+    mono:`<path d="M28 46Q28 20 50 20Q72 20 72 46Q60 32 50 32Q38 32 28 46Z" fill="${h}"/>`,
+    corto:`<path d="M27 48Q23 14 50 14Q77 14 73 48Q70 32 58 29Q44 35 30 35Z" fill="${h}"/>`,
+    rizado:`<g fill="${h}"><circle cx="38" cy="31" r="8"/><circle cx="50" cy="28" r="8"/><circle cx="62" cy="31" r="8"/></g>`,
+    gorro:`<path d="M26 40Q24 8 50 8Q76 8 74 40Z" fill="${h}"/><rect x="24" y="35" width="52" height="9" rx="4.5" fill="${h}" opacity=".75"/>`}[a.hair];
+  return `<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="${BG[a.bg]}"/>${back}<path d="M14 100Q16 76 50 74Q84 76 86 100Z" fill="#c8b6c6"/><rect x="43" y="62" width="14" height="16" fill="${s}"/><ellipse cx="50" cy="50" rx="21" ry="25" fill="${s}"/><ellipse cx="41" cy="52" rx="2.2" ry="2.8" fill="#3a2b2b"/><ellipse cx="59" cy="52" rx="2.2" ry="2.8" fill="#3a2b2b"/><circle cx="35" cy="60" r="4" fill="#f4a3a8" opacity=".5"/><circle cx="65" cy="60" r="4" fill="#f4a3a8" opacity=".5"/><path d="M45 63Q50 67 55 63" stroke="#8a4b4b" stroke-width="1.6" fill="none" stroke-linecap="round"/>${front}</svg>`;
+}
+
+/* ---------- perfil ---------- */
+function bdayText(){
+  if(!S.p.bday)return 'Toca para personalizar';
+  const[,m,d]=S.p.bday.split('-').map(Number),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  let nx=new Date(n.getFullYear(),m-1,d);if(nx<t)nx=new Date(n.getFullYear()+1,m-1,d);
+  const dd=Math.round((nx-t)/864e5);
+  return dd===0?'🎂 ¡Hoy es tu cumpleaños!':'🎂 '+d+' de '+MES[m-1]+' · faltan '+dd+(dd===1?' día':' días');
+}
+function renderMe(){
+  $('#me').innerHTML=`<div class="av">${av(S.p.av)}</div><div><b>${esc(S.p.name||'Tu nombre')}</b><small>${S.p.age?esc(S.p.age)+' años':'Edad'}</small><small>${bdayText()}</small></div>`;
+}
+function chips(key,obj){return Object.entries(obj).map(([k,v])=>`<button class="chip" data-k="${key}" data-v="${k}" aria-pressed="${S.p.av[key]===k}">${v}</button>`).join('')}
+function sw(key,arr){return arr.map((c,i)=>`<button class="sw" data-k="${key}" data-v="${i}" style="background:${c}" aria-label="Color ${i+1}" aria-pressed="${S.p.av[key]===i}"></button>`).join('')}
+function renderEdit(){
+  $('#edit').innerHTML=`
+  <label for="pn">Nombre</label><input type="text" id="pn" maxlength="30" value="${esc(S.p.name)}">
+  <div class="row"><div><label for="pa">Edad</label><input type="number" id="pa" min="1" max="120" inputmode="numeric" value="${esc(S.p.age)}"></div>
+  <div><label for="pb">Cumpleaños</label><input type="date" id="pb" value="${esc(S.p.bday)}"></div></div>
+  <label>Empezar con</label><div class="chips"><button class="chip" data-pre="chica">Chica</button><button class="chip" data-pre="chico">Chico</button></div>
+  <label>Peinado</label><div class="chips">${chips('hair',STY)}</div>
+  <label>Cabello</label><div class="chips">${sw('hc',HC)}</div>
+  <label>Piel</label><div class="chips">${sw('skin',SK)}</div>
+  <label>Fondo</label><div class="chips">${sw('bg',BG)}</div>`;
+}
+$('#me').onclick=()=>{const e=$('#edit'),o=e.classList.toggle('open');$('#me').setAttribute('aria-expanded',o);if(o)renderEdit()};
+$('#edit').addEventListener('input',e=>{
+  if(e.target.id==='pn')S.p.name=e.target.value;
+  if(e.target.id==='pa')S.p.age=e.target.value;
+  if(e.target.id==='pb')S.p.bday=e.target.value;
+  save();renderMe();
+});
+$('#edit').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pre){S.p.av=b.dataset.pre==='chica'?{hair:'largo',hc:1,skin:1,bg:0}:{hair:'corto',hc:0,skin:1,bg:1}}
+  else if(b.dataset.k){const k=b.dataset.k;S.p.av[k]=k==='hair'?b.dataset.v:+b.dataset.v}
+  else return;
+  save();renderMe();renderEdit();
+});
+
+/* ---------- vistas ---------- */
+let tab='r',off=0;
+function viewR(){
+  const k=dkey(new Date()),dn=S.done[k]||[],n=S.habits.length,c=S.habits.filter(h=>dn.includes(h.id)).length;
+  return `<div class="head"><h2>Rutinas</h2><span class="pill">${c} de ${n} hoy</span></div>
+  <div class="prog"><i style="width:${n?c/n*100:0}%"></i></div>
+  <form class="add" id="hf"><input type="text" id="hn" maxlength="40" placeholder="Nueva rutina…" aria-label="Nueva rutina"><button class="btn">Añadir</button></form>
+  <div class="list">${S.habits.map(h=>{const d=dn.includes(h.id);return `<div class="item ${d?'done':''}"><span class="ic">${h.i}</span><span class="tx">${esc(h.t)}</span><button class="x" data-del="${h.id}" aria-label="Borrar ${esc(h.t)}">Borrar</button><button class="chk" data-h="${h.id}" aria-label="Marcar ${esc(h.t)}" aria-pressed="${d}">${d?'✓':''}</button></div>`}).join('')||'<div class="empty">Añade tu primera rutina arriba.</div>'}</div>`;
+}
+const LEC=[
+ ['Salmos 23:1','Jehová es mi pastor; nada me faltará.','¿En qué área de hoy necesitas sentirte cuidada o cuidado?'],
+ ['Josué 1:9','Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios será contigo en donde quiera que fueres.','¿Qué miedo quieres entregar hoy?'],
+ ['Proverbios 3:5','Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.','¿Qué decisión puedes dejar en manos de Dios?'],
+ ['Mateo 11:28','Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.','¿Qué carga necesitas soltar para descansar?'],
+ ['Salmos 46:10','Estad quietos, y conoced que yo soy Dios.','¿Cómo puedes hacer silencio un momento hoy?'],
+ ['Isaías 41:10','No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo.','¿Dónde sentiste fuerza esta semana?'],
+ ['Salmos 119:105','Lámpara es a mis pies tu palabra, y lumbrera a mi camino.','¿Qué paso pequeño te muestra la luz hoy?']];
+function viewD(){
+  const d=new Date();d.setDate(d.getDate()+off);const k=dkey(d);
+  const doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),L=LEC[((doy%7)+7)%7];
+  const past=Object.keys(S.refl).filter(x=>S.refl[x]&&x!==k).sort().reverse().slice(0,4);
+  return `<div class="head"><h2>Devocional</h2><span class="pill">${off===0?'Hoy':nice(k)}</span></div>
+  <div class="verse">“${L[1]}”<em>${L[0]} · RVR 1909</em></div>
+  <div class="sec"><label for="rf">${L[2]}</label><textarea id="rf" placeholder="Escribe tu reflexión…">${esc(S.refl[k]||'')}</textarea>
+  <p class="mut" style="padding:6px 0 0">Se guarda solo.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="pv">‹ Anterior</button><button class="btn" id="nx" ${off>=0?'disabled style="opacity:.4"':''}>Siguiente ›</button></div></div>
+  ${past.length?`<p class="mut">Reflexiones recientes</p><div class="list">${past.map(x=>`<div class="entry"><small>${nice(x)}</small><p>${esc(S.refl[x].slice(0,140))}</p></div>`).join('')}</div>`:''}`;
+}
+let mood='🌿';
+function viewJ(){
+  return `<div class="head"><h2>Diario</h2></div>
+  <div class="sec"><div class="chips" style="margin-bottom:8px">${['🌿','☀️','🌧️','💗','🌙'].map(m=>`<button class="chip" data-m="${m}" aria-pressed="${m===mood}" aria-label="Ánimo ${m}">${m}</button>`).join('')}</div>
+  <label for="jt" style="margin-top:0">¿Cómo te sientes hoy?</label><textarea id="jt" placeholder="Escribe lo que quieras…"></textarea>
+  <button class="btn" id="js" style="margin-top:8px">Guardar entrada</button></div>
+  <div class="list">${S.jour.map(e=>`<div class="entry"><small>${e.m} ${nice(e.d)}</small><p>${esc(e.t)}</p><button class="x" data-j="${e.id}">Borrar</button></div>`).join('')||'<div class="empty">Aún no hay entradas.</div>'}</div>`;
+}
+function render(){
+  $('#main').innerHTML={r:viewR,d:viewD,j:viewJ}[tab]();
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;render();window.scrollTo(0,0)};
+
+$('#main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.h){const k=dkey(new Date()),id=+b.dataset.h,a=S.done[k]=S.done[k]||[];const i=a.indexOf(id);i>=0?a.splice(i,1):a.push(id);save();render()}
+  else if(b.dataset.del){S.habits=S.habits.filter(h=>h.id!==+b.dataset.del);save();render()}
+  else if(b.id==='pv'){off--;render()}
+  else if(b.id==='nx'&&off<0){off++;render()}
+  else if(b.dataset.m){mood=b.dataset.m;const t=$('#jt').value;render();$('#jt').value=t}
+  else if(b.id==='js'){const t=$('#jt').value.trim();if(!t){$('#jt').focus();return}S.jour.unshift({id:Date.now(),d:dkey(new Date()),m:mood,t});save();render()}
+  else if(b.dataset.j){S.jour=S.jour.filter(x=>x.id!==+b.dataset.j);save();render()}
+});
+$('#main').addEventListener('submit',e=>{
+  e.preventDefault();const v=$('#hn').value.trim();if(!v)return;
+  const ic=['✿','☾','♡','✦','☀','❀'];S.habits.push({id:Date.now(),t:v,i:ic[S.habits.length%ic.length]});save();render();
+});
+$('#main').addEventListener('input',e=>{
+  if(e.target.id==='rf'){const d=new Date();d.setDate(d.getDate()+off);S.refl[dkey(d)]=e.target.value;save()}
+});
+
+/* ---------- música ambiental (Web Audio) ---------- */
+let ac,master,timer,tick=0,playing=false,stopT;
+const CH=[[130.8,164.8,196,246.9],[110,130.8,164.8,196],[87.3,130.8,174.6,220],[98,146.8,196,246.9]];
+const SC=[523.3,587.3,659.3,784,880,1047];
+function note(f,dur,vol,att){
+  const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+  o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1);
+}
+function step(){
+  if(tick%4===0)CH[(tick/4)%4].forEach(f=>note(f,9,.09,3));
+  if(Math.random()>.4)note(SC[Math.floor(Math.random()*SC.length)],4,.07,.08);
+  tick++;
+}
+function toggleMusic(){
+  const btn=$('#music');
+  try{
+  
